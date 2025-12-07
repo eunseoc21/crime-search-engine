@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Crime Search Engine</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <style>
+    body { font-family: system-ui, Arial; margin: 2rem; }
+    .container { max-width: 900px; margin: auto; }
+    input[type="text"] { width: 70%; padding: 0.5rem; }
+    .btn { padding: 0.4rem 0.8rem; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Crime Search Engine (Wikipedia)</h1>
+
+    <form method="post" action="{{ url_for('search') }}" enctype="multipart/form-data">
+      <input type="text" name="query" placeholder="e.g. serial killer profiling" value="{{ query }}" />
+      <button class="btn" type="submit">Search</button>
+      &nbsp;&nbsp;
+      <label for="file">CSV (first column or 'query'):</label>
+      <input id="file" name="file" type="file" accept=".csv" />
+      <br/><br/>
+      <label for="top_k">Top K:</label>
+      <input id="top_k" name="top_k" type="number" min="1" max="100" value="10" />
+    </form>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <hr/>
+    <p>Notes: Make sure you ran the crawler and indexer before searching.</p>
+  </div>
+</body>
+</html>

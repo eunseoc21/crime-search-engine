@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Search Results</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <style>
+    body { font-family: system-ui, Arial; margin: 2rem; }
+    .container { max-width: 1000px; margin: auto; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+    th, td { padding: 0.5rem; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
+    .score { width: 90px; text-align: right; }
+    .rank { width: 60px; text-align: center; }
+    .snippet { color: #444; margin-top: 0.3rem; }
+    .query-block { margin-bottom: 2rem; padding: 1rem; border-radius: 6px; background: #fafafa; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Search Results</h1>
+    <p><a href="{{ url_for('home') }}">← Back to search</a></p>
+
+    {% if batches %}
+      {% for batch in batches %}
+        <div class="query-block">
+          <h2>Query: {{ batch.query }}</h2>
+          {% if batch.error %}
+            <p style="color:red;">{{ batch.error }}</p>
+          {% elif not batch.results %}
+            <p>No results.</p>
+          {% else %}
+            <table>
+              <thead><tr><th class="rank">#</th><th>Title / Snippet</th><th class="score">Score</th></tr></thead>
+              <tbody>
+                {% for r in batch.results %}
+                  <tr>
+                    <td class="rank">{{ r.rank }}</td>
+                    <td>
+                      <strong><a href="{{ url_for('serve_output', filename=r.filename) }}" target="_blank" rel="noopener">{{ r.title }}</a></strong>
+                      <div class="snippet">{{ r.snippet }}</div>
+                      <div style="font-size:0.9em;color:#666;">source: {{ r.filename }}</div>
+                    </td>
+                    <td class="score">{{ r.score }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      {% if results %}
+        <div class="query-block">
+          <h2>Query: {{ query }}</h2>
+          <table>
+            <thead><tr><th class="rank">#</th><th>Title / Snippet</th><th class="score">Score</th></tr></thead>
+            <tbody>
+              {% for r in results %}
+                <tr>
+                  <td class="rank">{{ r.rank }}</td>
+                  <td>
+                    <strong><a href="{{ url_for('serve_output', filename=r.filename) }}" target="_blank" rel="noopener">{{ r.title }}</a></strong>
+                    <div class="snippet">{{ r.snippet }}</div>
+                    <div style="font-size:0.9em;color:#666;">source: {{ r.filename }}</div>
+                  </td>
+                  <td class="score">{{ r.score }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p>No results to display.</p>
+      {% endif %}
+    {% endif %}
+  </div>
+</body>
+</html>
