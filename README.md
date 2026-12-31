@@ -1,10 +1,10 @@
 Crime Search Engine
 
 What is it for:
-- created for CS 429 Final Project
+- created for CS 429 Final Individual Project
 
 What does it do:
-- creates a search engine where if you search terms related to crimes, the website would collect Wikipedia webpages
+- creates a search engine where if you search terms related to crimes, then the website would collect Wikipedia webpages
 
 How to run it?
 
